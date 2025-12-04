@@ -1,0 +1,279 @@
+/* --- Variables (Scrapbook Theme) --- */
+:root {
+    --bg-color: #6CA985;
+    --paper-color: #F2E8D5;
+    --tape-color: #F8E78E;
+    --text-main: #2D2D2D;
+    --text-muted: #5C6B5F;
+    --accent: #2A5C40;
+}
+
+/* Reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* إضافة التمرير السلس */
+html {
+    scroll-behavior: smooth;
+}
+
+body { 
+    font-family: 'Courier New', Courier, monospace;
+    background-color: var(--bg-color); 
+    background-image: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--text-main); 
+    line-height: 1.6; 
+    overflow-x: hidden;
+}
+
+/* Links, Lists */
+a { text-decoration: none; color: inherit; transition: 0.3s; }
+ul { list-style: none; }
+
+/* Layout */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.section-padding { padding: 80px 0; }
+
+/* Section Titles */
+.section-title { 
+    font-family: 'Georgia', serif; font-size: 3rem; text-align: center;
+    margin-bottom: 50px; color: var(--paper-color);
+    text-shadow: 2px 2px 0px var(--accent); position: relative;
+}
+.section-title::after {
+    content: ''; display: block; width: 100px; height: 4px; 
+    background: var(--tape-color); margin: 10px auto 0; 
+    transform: rotate(-2deg);
+}
+
+/* Header */
+header { 
+    background: var(--paper-color); border-bottom: 2px dashed var(--accent);
+    padding: 15px 0; position: sticky; top: 0; z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.header-inner { display: flex; justify-content: space-between; align-items: center; }
+
+.brand { font-family: 'Georgia', serif; font-weight: bold; font-size: 1.3rem; color: var(--accent); display: flex; align-items: center; gap: 10px; }
+.nav-avatar { width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--accent); }
+
+.nav { display: flex; gap: 20px; align-items: center; }
+.nav a { font-weight: bold; font-size: 0.9rem; text-transform: uppercase; color: var(--accent); }
+.nav a:hover { background: var(--tape-color); transform: rotate(-2deg); }
+
+/* Social Buttons (Header) */
+.social-icons { display: flex; gap: 15px; margin-left: 20px; }
+.social-btn {
+    width: 35px; height: 35px; display: flex; align-items: center; justify-content: center;
+    border: 2px solid var(--accent); border-radius: 50%; color: var(--accent);
+    transition: 0.3s; background: #fff;
+}
+.social-btn:hover { background: var(--accent); color: #fff; transform: scale(1.1) rotate(5deg); }
+.social-btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+.mobile-toggle { display: none; font-size: 24px; background: none; border: none; cursor: pointer; color: var(--accent); }
+
+/* --- Hero --- */
+.hero { display: flex; align-items: center; gap: 50px; min-height: 90vh; padding-top: 50px; }
+.hero-content { flex: 1; }
+.hero h1 { font-family: 'Georgia', serif; font-size: 3.5rem; color: var(--paper-color); text-shadow: 3px 3px 0 #222; line-height: 1.1; margin-bottom: 20px; }
+.hero p { background: var(--paper-color); padding: 20px; border-radius: 5px; box-shadow: 5px 5px 0 rgba(0,0,0,0.2); transform: rotate(1deg); margin-bottom: 30px; border-left: 5px solid var(--tape-color); }
+
+.hero-img { flex: 1; position: relative; padding: 15px 15px 60px 15px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.3); transform: rotate(-3deg); border-radius: 2px; }
+.hero-img img { width: 100%; display: block; filter: contrast(1.1); border: 1px solid #ddd; }
+.hero-img::before { content: ''; position: absolute; top: -15px; right: -25px; width: 120px; height: 40px; background: var(--tape-color); opacity: 0.9; box-shadow: 0 2px 5px rgba(0,0,0,0.2); transform: rotate(30deg); }
+
+/* --- Buttons --- */
+.btn { display: inline-block; padding: 12px 30px; background: var(--text-main); color: #fff; font-weight: bold; border: 2px solid #fff; box-shadow: 4px 4px 0 var(--tape-color); transform: rotate(-2deg); transition:0.2s; }
+.btn:hover { transform: rotate(0deg) translate(2px, 2px); box-shadow: 2px 2px 0 var(--tape-color); }
+.btn-outline { display: inline-block; padding: 12px 30px; border: 2px solid var(--paper-color); font-weight: bold; margin-left: 10px; color:var(--paper-color); }
+.btn-outline:hover { background:var(--paper-color); color:var(--text-main); }
+
+/* --- Stats --- */
+.stats-grid { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 20px; background: rgba(0,0,0,0.2); padding: 30px; border-radius: 10px; margin-top: -50px; position: relative; z-index: 5; }
+.stat-item h3 { font-size: 2.5rem; font-family: 'Georgia', serif; color: var(--paper-color); border-bottom: 2px solid var(--tape-color); display: inline-block; }
+.stat-item p { color: var(--paper-color); }
+
+/* --- Services --- */
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; }
+.paper-card { background: var(--paper-color); padding: 30px; box-shadow: 5px 5px 15px rgba(0,0,0,0.2); transform: rotate(-1deg); transition: 0.3s; border: 1px solid rgba(0,0,0,0.05); }
+.paper-card:hover { transform: rotate(0deg) scale(1.02); z-index: 10; }
+.paper-card h3 { font-family: 'Georgia', serif; font-size: 1.4rem; margin-bottom: 10px; }
+.icon-box { font-size: 2.5rem; display: block; margin-bottom: 10px; }
+
+/* --- Process --- */
+.process-step { 
+    position: relative; padding: 20px; margin-bottom: 20px;
+    background: #fff; border-left: 5px solid var(--tape-color);
+    font-family: 'Courier New', monospace; box-shadow: 3px 3px 10px rgba(0,0,0,0.1);
+}
+.step-num { font-weight: bold; color: var(--accent); font-size: 1.2rem; margin-bottom: 5px; }
+
+/* --- Filters --- */
+.filter-container { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-bottom: 40px; }
+.filter-btn {
+    background: var(--paper-color); border: 2px dashed var(--accent);
+    padding: 10px 25px; font-family: 'Courier New', monospace; font-weight: bold;
+    cursor: pointer; transform: rotate(-1deg); transition: 0.3s;
+    color: var(--accent);
+}
+.filter-btn:hover, .filter-btn.active {
+    background: var(--accent); color: var(--paper-color);
+    transform: rotate(2deg); border-style: solid;
+}
+
+/* ---------------------------------------------------------
+   PROJECT CARDS (Square Images Fix — FINAL)
+------------------------------------------------------------ */
+
+.project-card { 
+    background: #fff; padding: 10px 10px 40px 10px; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2); transition: 0.3s; 
+    cursor: pointer; transform: rotate(0deg); position: relative;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card:hover { transform: scale(1.05) rotate(1deg); z-index: 10; }
+
+/* Square image container */
+.project-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #ddd;
+    border: 1px solid #ccc;
+    flex: 0 0 auto;
+}
+
+/* Fallback for old browsers */
+@supports not (aspect-ratio: 1/1) {
+    .project-img {
+        position: relative;
+        height: 0;
+        padding-top: 100%;
+    }
+    .project-img img {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+    }
+}
+
+.project-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: sepia(0.2);
+}
+
+/* Meta under image */
+.project-meta {
+    padding-top: 15px;
+    text-align: center;
+    color: #333;
+    margin-top: auto;
+}
+.project-meta h3 { font-family: 'marker felt', 'comic sans ms', sans-serif; font-size: 1.1rem; margin-bottom: 5px; }
+.project-meta span { background: var(--tape-color); padding: 2px 8px; font-size: 0.8rem; border-radius: 2px; }
+
+/* Tape effect */
+.project-card::before {
+    content: ''; position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+    width: 80px; height: 25px; background: var(--tape-color); opacity: 0.8;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* --- FAQ --- */
+.faq-item { background: var(--paper-color); border-bottom: 1px solid #ccc; margin-bottom: 15px; box-shadow: 3px 3px 5px rgba(0,0,0,0.1); }
+.faq-question { padding: 20px; cursor: pointer; font-weight: bold; display: flex; justify-content: space-between; }
+.faq-answer { padding: 0 20px; max-height: 0; overflow: hidden; transition: 0.3s; color: var(--text-muted); border-top: 1px dashed #ccc; }
+.faq-item.active .faq-answer { padding: 20px; max-height: 200px; }
+
+/* --- Footer --- */
+footer { background: var(--accent); color: var(--paper-color); padding: 50px 0; text-align: center; margin-top: 50px; border-top: 5px solid var(--tape-color); }
+
+/* تنسيق أيقونات السوشيال ميديا في الفوتر */
+.footer-socials { display: flex; justify-content: center; gap: 20px; margin-top: 20px; }
+.footer-socials .social-btn { background: var(--paper-color); color: var(--accent); border: none; }
+.footer-socials .social-btn:hover { background: var(--tape-color); color: var(--text-main); }
+.footer-socials .social-btn svg { width: 24px; height: 24px; }
+
+/* --- Modal --- */
+.modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); align-items: center; justify-content: center; backdrop-filter: blur(5px); }
+.modal.active { display: flex; }
+.modal-content { background: var(--paper-color); padding: 20px; max-width: 800px; width: 90%; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.5); transform: rotate(1deg); text-align: center; }
+#modalImg {
+    width: 100%;          
+    aspect-ratio: 1 / 1;   
+    object-fit: cover;     
+    max-width: 500px;      
+    margin: 0 auto 20px auto; 
+    display: block;
+    border: 10px solid #fff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+.close-btn { position: absolute; top: -15px; right: -15px; background: var(--tape-color); width: 40px; height: 40px; text-align: center; line-height: 40px; border-radius: 50%; font-weight: bold; cursor: pointer; color: #000; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+
+/* --- Mobile Fixes --- */
+@media (max-width: 768px) {
+    .nav, .social-icons { display: none; }
+    .mobile-toggle { display: block; }
+    .hero { flex-direction: column-reverse; text-align: center; }
+    .hero-img { width: 85%; margin: 0 auto; transform: rotate(-2deg); }
+}
+
+/* =========================================
+   إضافات زر الحجز العائم (Floating Button)
+   ========================================= */
+
+.floating-book-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: var(--accent); /* لون أخضر غامق */
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    
+    /* تأثيرات الظل والحدود ليتناسب مع الثيم */
+    border: 2px solid #000;
+    box-shadow: 4px 4px 0 rgba(0,0,0,1);
+    z-index: 9999;
+    transition: all 0.3s ease;
+}
+
+/* تنسيق الأيقونة داخل الزر العائم */
+.floating-book-btn svg {
+    width: 28px;
+    height: 28px;
+}
+
+/* تأثير عند مرور الماوس (Hover) */
+.floating-book-btn:hover {
+    background-color: var(--paper-color);
+    color: var(--accent);
+    transform: translate(-3px, -3px);
+    box-shadow: 6px 6px 0 rgba(0,0,0,1);
+}
+
+/* تحسين ظهور الزر العائم على الموبايل */
+@media (max-width: 768px) {
+    .floating-book-btn {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        right: 20px;
+    }
+    .floating-book-btn svg {
+        width: 24px;
+        height: 24px;
+    }
+}
